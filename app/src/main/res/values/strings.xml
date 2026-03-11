@@ -1,0 +1,46 @@
+<resources>
+    <string name="app_name" translatable="false">NewNovel</string>
+    <string name="title_activity_main">Liste des novels</string>
+    <string name="chargement_sites">Chargement des sites (%d / %d)</string>
+    <string name="nombre_de_novels">"Nombre de novels : %d"</string>
+    <string name="aucun_chapitre_erreur">\n\nAucun chapitre n\'a été trouvé, vérifiez sur le site si c\'est normal, si ce n\'est pas le cas et que le problème persiste, merci de l\'indiquer sur le discord</string>
+    <string name="toucher_pour_agrandir">toucher pour agrandir</string>
+    <string name="couverture_du_novel">couverture du novel</string>
+    <string name="bouton_marquer_lu">bouton marquer lu</string>
+    <string name="bouton_download">bouton download</string>
+    <string name="bouton_favori">bouton favori</string>
+    <string name="bouton_ouvrir">bouton ouvrir</string>
+    <string name="team">Team de traduction : %s</string>
+    <string name="classification">"Classification : %s"</string>
+    <string name="statut_parution">Statut de parution : %s</string>
+    <string name="lu">lu</string>
+    <string name="nombre_de_chapitres">Nombre de chapitres : %d</string>
+    <string name="toucher_pour_reduire">toucher pour réduire</string>
+    <string name="chapitre_precdent">Chapitre précédent</string>
+    <string name="chapitre_suivant">Chapitre suivant</string>
+    <string name="chargement">Chargement</string>
+    <string name="numero_chapitre">#%d</string>
+    <string name="nombre_de_favoris">Nombre de favoris : %d</string>
+    <string name="messageAucunTexte">Aucun texte trouvé pour ce chapitre, vérifiez sur le site si c\'est normal, si ce n\'est pas le cas et que le problème persiste, merci de l\'indiquer sur le discord</string>
+    <string name="titre_marquer_lu">Marquer lu</string>
+    <string name="jusquau_chapitre">"Jusqu'au chapitre : "</string>
+    <string name="texte_marquer_lu">Le numero à indiquer correspond à celui à côté du # en dessous du nom de chaque chapitre\nSupprimera également les chapitres lu après le chapitre indiqué</string>
+    <string name="titre_popup_download">Télécharger de chapitres</string>
+    <string name="text_input_chap_min">Du chapitre :</string>
+    <string name="text_input_chap_max">Au chapitre :</string>
+    <string name="text_download">Les numeros à indiquer correspondent à ceux à côté du # en dessous du nom de chaque chapitre\nAssurez vous que l\'image du novel et la liste des chapitres aient chargé avant d\'appuyer sur valider</string>
+    <string name="annuler">Annuler</string>
+    <string name="valider">Valider</string>
+    <string name="attendre_fin_chargement">Veuillez attendre la fin du chargement</string>
+    <string name="erreur_chapitre_min_superieur_mas">Le chapitre minimum doit être inférieur au chapitre maximum</string>
+    <string name="erreur_chapitre_inferieur_0">Le chapitre doit être supérieur à 0</string>
+    <string name="erreur_chapitre_min_inferieur_0">Le chapitre minimum doit être supérieur à 0</string>
+    <string name="erreur_superieur_nombre_chapitre">Le chapitre doit être inférieur ou égal au nombre de chapitre</string>
+    <string name="erreur_maximum_superieur_nombre_chapitre">Le chapitre maximum doit être inférieur ou égal au nombre de chapitre</string>
+    <string name="nombre_de_download">Nombre de novels téléchargés : %d</string>
+    <string name="supprimer">Supprimer</string>
+    <string name="text_supprimer_telechargement">Êtes vous sur de vouloir supprimer \" %s \" de vos téléchargements?</string>
+    <string name="options_titre">Options :</string>
+    <string name="exclure_site">"Afficher les novels des sites : "</string>
+    <string name="discord_bouton">discord</string>
+</resources>

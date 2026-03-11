@@ -1,0 +1,97 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/titrePopupDownload"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/titre_popup_download"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:textSize="25sp"/>
+
+    <TextView
+        android:id="@+id/textChapMin"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:text="@string/text_input_chap_min"
+        android:gravity="center_vertical"
+        android:labelFor="@id/inputChapMin"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/inputChapMin"
+        app:layout_constraintBottom_toBottomOf="@id/inputChapMin"
+        android:textSize="18sp"/>
+
+    <EditText
+        android:id="@+id/inputChapMin"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:importantForAutofill="no"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/textChapMin"
+        app:layout_constraintTop_toBottomOf="@id/titrePopupDownload"
+        android:inputType="number"/>
+
+    <TextView
+        android:id="@+id/textChapMax"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:text="@string/text_input_chap_max"
+        android:gravity="center_vertical"
+        android:labelFor="@id/inputChapMax"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/inputChapMax"
+        app:layout_constraintBottom_toBottomOf="@id/inputChapMax"
+        android:textSize="18sp"/>
+
+    <EditText
+        android:id="@+id/inputChapMax"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:importantForAutofill="no"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/textChapMax"
+        app:layout_constraintTop_toBottomOf="@id/inputChapMin"
+        android:inputType="number"/>
+
+    <TextView
+        android:id="@+id/texteDownloadPopup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/text_download"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/inputChapMax"/>
+
+    <TextView
+        android:id="@+id/MessageErreurDownload"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:textColor="#FF0000"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/texteDownloadPopup"
+        android:visibility="gone"
+        android:text=""/>
+
+    <Button
+        android:id="@+id/boutonAnnuler"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/MessageErreurDownload"
+        android:text="@string/annuler"/>
+
+    <Button
+        android:id="@+id/boutonValider"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/MessageErreurDownload"
+        android:text="@string/valider"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

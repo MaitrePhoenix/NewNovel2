@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".activity.ChapitreActivity"
+    android:id="@+id/activity_chapitre"
+    android:paddingHorizontal="3dp">
+
+    <TextView
+        android:id="@+id/titreChapitre"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="fill_parent"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titreChapitre"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/boutonPrecedent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/chapitre_precdent"
+                android:textAllCaps="false" />
+
+            <TextView
+                android:id="@+id/texteChapitre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:paddingHorizontal="5dp"
+                android:scrollbars="vertical"
+                android:text="@string/chargement"
+                android:textSize="18sp" />
+
+            <Button
+                android:id="@+id/boutonSuivant"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/chapitre_suivant"
+                android:textAllCaps="false" />
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

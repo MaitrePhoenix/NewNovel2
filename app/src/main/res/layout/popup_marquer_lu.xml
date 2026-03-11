@@ -1,0 +1,77 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/titrePopupMaquerLu"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/titre_marquer_lu"
+        android:textSize="25sp"/>
+
+    <TextView
+        android:id="@+id/texteInputMarquerLu"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:labelFor="@+id/inputMarquerLu"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/inputMarquerLu"
+        app:layout_constraintBottom_toBottomOf="@id/inputMarquerLu"
+        android:gravity="center_vertical"
+        android:text="@string/jusquau_chapitre"
+        android:textSize="18sp"/>
+
+    <EditText
+        android:id="@+id/inputMarquerLu"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:importantForAutofill="no"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titrePopupMaquerLu"
+        app:layout_constraintStart_toEndOf="@id/texteInputMarquerLu"
+        android:inputType="number"/>
+
+
+    <TextView
+        android:id="@+id/texteMarquerLu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/inputMarquerLu"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="@string/texte_marquer_lu"/>
+
+    <TextView
+        android:id="@+id/MessageErreurMarquerLu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:textColor="#FF0000"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/texteMarquerLu"
+        android:visibility="gone"
+        android:text=""/>
+
+    <Button
+        android:id="@+id/boutonAnnuler"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/MessageErreurMarquerLu"
+        app:layout_constraintStart_toStartOf="parent"
+        android:text="@string/annuler"/>
+
+    <Button
+        android:id="@+id/boutonValider"
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/MessageErreurMarquerLu"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:text="@string/valider"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
