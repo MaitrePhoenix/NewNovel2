@@ -1,25 +1,17 @@
 package fr.phoenix.newnovel.adapter;
 
-import android.content.Context;
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
-import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
-import com.bumptech.glide.Glide;
 
 import java.util.List;
 
 import fr.phoenix.newnovel.R;
 import fr.phoenix.newnovel.activity.ListNovelActivity;
-import fr.phoenix.newnovel.activity.NovelActivity;
-import fr.phoenix.newnovel.objet.Novel;
 import fr.phoenix.newnovel.objet.SiteTrad;
 import fr.phoenix.newnovel.storage.SettingsManager;
 

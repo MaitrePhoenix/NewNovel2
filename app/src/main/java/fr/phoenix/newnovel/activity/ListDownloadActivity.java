@@ -20,7 +20,6 @@ import java.util.Collections;
 import java.util.List;
 
 import fr.phoenix.newnovel.R;
-import fr.phoenix.newnovel.adapter.NovelAdapter;
 import fr.phoenix.newnovel.adapter.NovelHorsLigneAdapter;
 import fr.phoenix.newnovel.objet.Novel;
 import fr.phoenix.newnovel.storage.DownloadManager;
@@ -67,6 +66,7 @@ public class ListDownloadActivity extends AppCompatActivity implements SearchVie
         boutonFavori.setOnClickListener(this);
         ImageButton boutonSettings = findViewById(R.id.boutonOptions);
         boutonSettings.setOnClickListener(this);
+        ((SearchView) findViewById(R.id.recherche)).setOnQueryTextListener(this);
     }
 
     @Override
@@ -110,7 +110,8 @@ public class ListDownloadActivity extends AppCompatActivity implements SearchVie
         novelHorsLigneAdapter.notifyDataSetChanged();
 
         TextView nbrNovel = findViewById(R.id.nbrNovel);
-        nbrNovel.setText(getString(R.string.nombre_de_novels, listDownloadAffiche.size()));
+        if (nbrNovel != null)
+            nbrNovel.setText(getString(R.string.nombre_de_novels, listDownloadAffiche.size()));
 
         return false;
     }

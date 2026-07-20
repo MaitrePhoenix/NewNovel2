@@ -11,11 +11,11 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.PrimaryKey;
 import androidx.room.Query;
 
-import java.util.List;
-
 import fr.phoenix.newnovel.objet.SiteTrad;
 
 public class SettingsManager {
+    private static final String PREFS_NAME = "app_settings";
+    private static final String TEXT_LECTURE_SIZE = "text_lecture_size";
 
     public static boolean isSiteTradExclu(Context context, SiteTrad siteTrad) {
         return AppDatabase.getInstance(context)
@@ -33,6 +33,18 @@ public class SettingsManager {
         AppDatabase.getInstance(context)
                 .settingsDao()
                 .removeSiteTradExclu(new SiteTradExclu(siteTrad.getNom()));
+    }
+
+    public static int getTextLectureSize(Context context){
+        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .getInt(TEXT_LECTURE_SIZE, 18);
+    }
+
+    public static void setTextLectureSize(Context context, int size){
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putInt(TEXT_LECTURE_SIZE, size)
+                .apply();
     }
 
     @Entity(tableName = "sitetrad_exclu")

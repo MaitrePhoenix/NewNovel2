@@ -1,0 +1,246 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "f45ad323fda15b2ce97e28433dc68ef5",
+    "entities": [
+      {
+        "tableName": "reprendre_chapitre",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`novelLien` TEXT NOT NULL, `numeroChapitre` INTEGER NOT NULL, `positionScroll` INTEGER NOT NULL, PRIMARY KEY(`novelLien`))",
+        "fields": [
+          {
+            "fieldPath": "novelLien",
+            "columnName": "novelLien",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "numeroChapitre",
+            "columnName": "numeroChapitre",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "positionScroll",
+            "columnName": "positionScroll",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "novelLien"
+          ]
+        }
+      },
+      {
+        "tableName": "favoris",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lien` TEXT NOT NULL, `lienFonctionnel` TEXT, `nom` TEXT, `imageLien` TEXT, `siteTradName` TEXT, `synopsis` TEXT, `classification` TEXT, `statutParution` TEXT, PRIMARY KEY(`lien`))",
+        "fields": [
+          {
+            "fieldPath": "lien",
+            "columnName": "lien",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lienFonctionnel",
+            "columnName": "lienFonctionnel",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "imageLien",
+            "columnName": "imageLien",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "siteTradName",
+            "columnName": "siteTradName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "synopsis",
+            "columnName": "synopsis",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "classification",
+            "columnName": "classification",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "statutParution",
+            "columnName": "statutParution",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "lien"
+          ]
+        }
+      },
+      {
+        "tableName": "downloaded_novels",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lien` TEXT NOT NULL, `nom` TEXT, `imageLien` TEXT, `imageData` BLOB, `siteTradName` TEXT, `synopsis` TEXT, `classification` TEXT, `statutParution` TEXT, PRIMARY KEY(`lien`))",
+        "fields": [
+          {
+            "fieldPath": "lien",
+            "columnName": "lien",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "imageLien",
+            "columnName": "imageLien",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "imageData",
+            "columnName": "imageData",
+            "affinity": "BLOB"
+          },
+          {
+            "fieldPath": "siteTradName",
+            "columnName": "siteTradName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "synopsis",
+            "columnName": "synopsis",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "classification",
+            "columnName": "classification",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "statutParution",
+            "columnName": "statutParution",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "lien"
+          ]
+        }
+      },
+      {
+        "tableName": "downloaded_chapters",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lien` TEXT NOT NULL, `novelLien` TEXT, `titre` TEXT, `numero` INTEGER NOT NULL, `textChapitre` TEXT, PRIMARY KEY(`lien`))",
+        "fields": [
+          {
+            "fieldPath": "lien",
+            "columnName": "lien",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "novelLien",
+            "columnName": "novelLien",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "titre",
+            "columnName": "titre",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "numero",
+            "columnName": "numero",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "textChapitre",
+            "columnName": "textChapitre",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "lien"
+          ]
+        }
+      },
+      {
+        "tableName": "sitetrad_exclu",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`nom` TEXT NOT NULL, PRIMARY KEY(`nom`))",
+        "fields": [
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "nom"
+          ]
+        }
+      },
+      {
+        "tableName": "memos",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `novelLien` TEXT NOT NULL, `nom` TEXT, `description` TEXT, `position` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "novelLien",
+            "columnName": "novelLien",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "description",
+            "columnName": "description",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "position",
+            "columnName": "position",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'f45ad323fda15b2ce97e28433dc68ef5')"
+    ]
+  }
+}

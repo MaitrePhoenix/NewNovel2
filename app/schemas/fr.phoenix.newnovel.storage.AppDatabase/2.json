@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 2,
-    "identityHash": "0215893eb509667d56c4eb6810068805",
+    "identityHash": "54dc7ed94990d1ed43d5657ccd2e6432",
     "entities": [
       {
         "tableName": "reprendre_chapitre",
@@ -36,13 +36,18 @@
       },
       {
         "tableName": "favoris",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lien` TEXT NOT NULL, `nom` TEXT, `imageLien` TEXT, `siteTradName` TEXT, `synopsis` TEXT, `classification` TEXT, `statutParution` TEXT, PRIMARY KEY(`lien`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lien` TEXT NOT NULL, `lienFonctionnel` TEXT, `nom` TEXT, `imageLien` TEXT, `siteTradName` TEXT, `synopsis` TEXT, `classification` TEXT, `statutParution` TEXT, PRIMARY KEY(`lien`))",
         "fields": [
           {
             "fieldPath": "lien",
             "columnName": "lien",
             "affinity": "TEXT",
             "notNull": true
+          },
+          {
+            "fieldPath": "lienFonctionnel",
+            "columnName": "lienFonctionnel",
+            "affinity": "TEXT"
           },
           {
             "fieldPath": "nom",
@@ -84,7 +89,7 @@
       },
       {
         "tableName": "downloaded_novels",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lien` TEXT NOT NULL, `nom` TEXT, `imageLien` TEXT, `siteTradName` TEXT, `synopsis` TEXT, `classification` TEXT, `statutParution` TEXT, PRIMARY KEY(`lien`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lien` TEXT NOT NULL, `nom` TEXT, `imageLien` TEXT, `imageData` BLOB, `siteTradName` TEXT, `synopsis` TEXT, `classification` TEXT, `statutParution` TEXT, PRIMARY KEY(`lien`))",
         "fields": [
           {
             "fieldPath": "lien",
@@ -101,6 +106,11 @@
             "fieldPath": "imageLien",
             "columnName": "imageLien",
             "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "imageData",
+            "columnName": "imageData",
+            "affinity": "BLOB"
           },
           {
             "fieldPath": "siteTradName",
@@ -168,11 +178,29 @@
             "lien"
           ]
         }
+      },
+      {
+        "tableName": "sitetrad_exclu",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`nom` TEXT NOT NULL, PRIMARY KEY(`nom`))",
+        "fields": [
+          {
+            "fieldPath": "nom",
+            "columnName": "nom",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "nom"
+          ]
+        }
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0215893eb509667d56c4eb6810068805')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '54dc7ed94990d1ed43d5657ccd2e6432')"
     ]
   }
 }

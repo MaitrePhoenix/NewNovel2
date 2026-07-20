@@ -1,10 +1,9 @@
-package fr.phoenix.newnovel.SiteTrad;
+package fr.phoenix.newnovel.interfaces;
 
 import android.content.Context;
 
 import fr.phoenix.newnovel.activity.ListNovelActivity;
 import fr.phoenix.newnovel.activity.NovelActivity;
-import fr.phoenix.newnovel.interfaces.IRecupereChapitre;
 import fr.phoenix.newnovel.objet.Chapitre;
 import fr.phoenix.newnovel.objet.Novel;
 import fr.phoenix.newnovel.storage.DownloadManager;
@@ -21,7 +20,10 @@ public interface ISiteTradGetter {
 
     /**
      * Récupère le novel et la liste de ses chapitres et l'affiche
-     * L'implémentation doit appeler la fonction novelRecupere de l'activité pour ajouter les éléments récupérés à la vue
+     * A chaque fois que des chapitres sont récupérés, l'implémentation doit appeler la fonction chapitreRecupere de l'activité
+     * pour ajouter les éléments récupérés à la vue
+     * Une fois tous les chapitres récupérés, l'implémentation doit soit appeler la fonction novelRecupere, soit faire que son
+     * dernier appel de la fonction chapitreRecupere ait true en parametre pour lastRecuperation
      *
      * @param activity activity qui appelle la fonction
      * @param novel novel à récupérer

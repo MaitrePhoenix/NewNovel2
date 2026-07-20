@@ -2,7 +2,7 @@ package fr.phoenix.newnovel.objet;
 
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
-import fr.phoenix.newnovel.SiteTrad.ISiteTradGetter;
+import fr.phoenix.newnovel.interfaces.ISiteTradGetter;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.CLASS,          // Utilise le nom complet de la classe (ex: fr.phoenix...Chireads)

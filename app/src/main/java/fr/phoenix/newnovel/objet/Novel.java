@@ -12,12 +12,18 @@ import java.util.List;
 public class Novel {
     private final String nom;
     private final String lien;
+    //pour si jamais le lien de la page du novel est différent de son lien pour récupérer les chapitres (comme c'est le cas pour NovelFrance)
+    private String lienFonctionnel;
     private final SiteTrad siteTrad;
     private final String imageLien;
     public byte[] imageData;
     private String synopsis;
     private String classification;
     private String statutParution;
+
+    /**
+     * liste des chapitres de ce novel ordonnée par numéro
+     */
     @JsonIgnore
     private List<Chapitre> chapitres = new ArrayList<>();
 
@@ -94,8 +100,35 @@ public class Novel {
         return null;
     }
 
+    //retourne le premier chapitre de la liste
+    public Chapitre getFirstChapitre() {
+        return chapitres.get(0);
+    }
+
+
+    //retourne le dernier chapitre de la liste
+    public Chapitre getLastChapitre() {
+        return chapitres.get(chapitres.size() - 1);
+    }
+
     public void setChapitres(List<Chapitre> chapitres) {
         this.chapitres = chapitres;
+    }
+
+    public void ajouterChapitres(List<Chapitre> nouveauxChapitres) {
+        this.chapitres.addAll(nouveauxChapitres);
+    }
+
+    public void clearChapitres() {
+        this.chapitres.clear();
+    }
+
+    public String getLienFonctionnel() {
+        return lienFonctionnel;
+    }
+
+    public void setLienFonctionnel(String lienFonctionnel) {
+        this.lienFonctionnel = lienFonctionnel;
     }
 
     @NonNull

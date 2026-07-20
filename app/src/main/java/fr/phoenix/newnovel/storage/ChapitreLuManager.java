@@ -152,13 +152,11 @@ public class ChapitreLuManager {
 
         for (Integer n : nums) {
             if (n.equals(first)) continue;
-            if (n == last + 1) {
-                last = n;
-            } else {
+            if (n != last + 1) {
                 result.add(format(first, last));
                 first = n;
-                last = n;
             }
+            last = n;
         }
         result.add(format(first, last));
         return result;

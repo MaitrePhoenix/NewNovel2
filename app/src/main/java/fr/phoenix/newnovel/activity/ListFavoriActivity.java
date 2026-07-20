@@ -66,6 +66,7 @@ public class ListFavoriActivity extends AppCompatActivity implements SearchView.
         boutonTelechargement.setOnClickListener(this);
         ImageButton boutonSettings = findViewById(R.id.boutonOptions);
         boutonSettings.setOnClickListener(this);
+        ((SearchView) findViewById(R.id.recherche)).setOnQueryTextListener(this);
     }
 
     @Override

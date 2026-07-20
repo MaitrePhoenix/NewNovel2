@@ -1,4 +1,4 @@
-package fr.phoenix.newnovel.SiteTrad;
+package fr.phoenix.newnovel.sitetrad;
 
 import android.text.Html;
 import android.text.Spanned;
@@ -103,7 +103,7 @@ public class NovelDeGlace extends SiteTrad {
                 novel.setSynopsis(synopsis);
 
                 Elements chapitresElements = doc.select("li.chpt");
-                List<Chapitre> chapitres = new ArrayList<>();
+                List<Chapitre> listeChapitres = new ArrayList<>();
                 int i = 1;
 
                 for (Element chap : chapitresElements) {
@@ -115,15 +115,16 @@ public class NovelDeGlace extends SiteTrad {
                     String lienChapitre = elementIntermediaire.attr("abs:href");
 
                     if (!nomChapitre.isEmpty() && !lienChapitre.isEmpty()){
-                        chapitres.add(new Chapitre(nomChapitre, lienChapitre, i, novel));
+                        listeChapitres.add(new Chapitre(nomChapitre, lienChapitre, i, novel));
                     }
                     i++;
                 }
-                novel.setChapitres(chapitres);
+                novel.setChapitres(listeChapitres);
 
-                activity.novelRecupere();
+                activity.chapitreAjoutes(listeChapitres, true);
             } catch (IOException e) {
                 Log.e(TAG, "Erreur lors de la récupération du novel", e);
+                activity.erreurRecuperationNovel();
             }
         }).start();
     }

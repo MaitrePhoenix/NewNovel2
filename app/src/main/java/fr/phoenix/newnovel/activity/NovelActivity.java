@@ -99,7 +99,7 @@ public class NovelActivity extends AppCompatActivity implements View.OnClickList
             boutonDownload.setVisibility(View.GONE);
 
             novelOuvert.setChapitres(DownloadManager.getDownloadedChaptersForNovel(this, novelOuvert));
-            novelRecupere();
+            chapitreAjoutes(novelOuvert.getChapitres(), true);
         }
         else{
             boutonMarquerLu.setOnClickListener(this);
@@ -136,13 +136,18 @@ public class NovelActivity extends AppCompatActivity implements View.OnClickList
     protected void onResume() {
         super.onResume();
         //actualise pour bien afficher le "lu"
-        if (chapitreAdapter != null) {
+        if (chapitreAdapter != null && !novelOuvert.getChapitres().isEmpty()) {
             chapitreAdapter.notifyDataSetChanged();
+            //positionner au dernier chapitre lu
+            int dernierChapitreLu = ReprendreChapitreManager.getLastChapitreLu(this, novelOuvert);
+            if (dernierChapitreLu != -1) {
+                positionnerAuChapitre(dernierChapitreLu);
+            }
         }
     }
 
     /**
-     * Est appelé lorsque le novel est récupéré (synopsis, chapitres...)
+     * Est appelé lorsque toutes les informations du novel ont été récupérées, notamment la liste des chapitres
      */
     public void novelRecupere() {
         runOnUiThread(() -> {
@@ -150,20 +155,6 @@ public class NovelActivity extends AppCompatActivity implements View.OnClickList
 
             TextView messageChapitre = findViewById(R.id.messageChapitre);
             if (novelOuvert.getChapitres() != null && !novelOuvert.getChapitres().isEmpty()) {
-                chapitres.clear();
-                chapitres.addAll(novelOuvert.getChapitres());
-                chapitreAdapter.notifyItemRangeInserted(0, chapitres.size());
-
-                //positionner au dernier chapitre lu
-                RecyclerView recyclerView = findViewById(R.id.ListChapitre);
-                int dernierChapitreLu = ReprendreChapitreManager.getLastChapitreLu(this, novelOuvert);
-                for (int i = 0; i < chapitres.size(); i++) {
-                    if (chapitres.get(i).getNumero() == dernierChapitreLu) {
-                        recyclerView.scrollToPosition(i);
-                        break;
-                    }
-                }
-
                 TextView nbrChapitre = findViewById(R.id.nbrChapitre);
                 nbrChapitre.setText(getString(R.string.nombre_de_chapitres, chapitres.size()));
                 nbrChapitre.setVisibility(TextView.VISIBLE);
@@ -176,6 +167,55 @@ public class NovelActivity extends AppCompatActivity implements View.OnClickList
 
             chargementFini = true;
         });
+    }
+
+    public void erreurRecuperationNovel(){
+        runOnUiThread(() -> {
+            TextView messageChapitre = findViewById(R.id.messageChapitre);
+            messageChapitre.setText(getString(R.string.erreur_recuperation_chapitre));
+            messageChapitre.setVisibility(TextView.VISIBLE);
+        });
+    }
+
+    private boolean aEtePositionneAuDernierChapitreLu = false;
+    /**
+     * Est appelé lorsque de nouveaux chapitres sont ajoutés au novel
+     */
+    public void chapitreAjoutes(List<Chapitre> nouveauxChapitres, boolean lastRecuperation) {
+        runOnUiThread(() -> {
+            int positionStart = chapitres.size();
+            chapitres.addAll(nouveauxChapitres);
+            chapitreAdapter.notifyItemRangeInserted(positionStart, nouveauxChapitres.size());
+
+            //positionner au dernier chapitre lu, si il fait partie des chapitres récupérés
+            int dernierChapitreLu = ReprendreChapitreManager.getLastChapitreLu(this, novelOuvert);
+            if (!aEtePositionneAuDernierChapitreLu && dernierChapitreLu != -1) {
+                positionnerAuChapitre(dernierChapitreLu);
+            }
+
+            TextView nbrChapitre = findViewById(R.id.nbrChapitre);
+            nbrChapitre.setText(getString(R.string.nombre_de_chapitres, chapitres.size()));
+            nbrChapitre.setVisibility(TextView.VISIBLE);
+
+            if (lastRecuperation){
+                novelRecupere();
+            }
+        });
+    }
+
+    private void positionnerAuChapitre(int numeroChapitre){
+        RecyclerView recyclerView = findViewById(R.id.ListChapitre);
+        for (int i = 0; i < chapitres.size(); i++) {
+            if (chapitres.get(i).getNumero() == numeroChapitre) {
+                LinearLayoutManager layoutManager = (LinearLayoutManager) recyclerView.getLayoutManager();
+                if (layoutManager != null) {
+                    recyclerView.setItemAnimator(null);
+                    layoutManager.scrollToPositionWithOffset(i, 0);
+                    aEtePositionneAuDernierChapitreLu = true;
+                }
+                break;
+            }
+        }
     }
 
     @Override
@@ -208,12 +248,22 @@ public class NovelActivity extends AppCompatActivity implements View.OnClickList
             }
             showDownloadPopup();
         } else if (v.getId() == R.id.boutonFavori) {
-            if (!chargementFini){
+
+            boolean estFavori = FavorisManager.estFavori(this, novelOuvert);
+            //dans le cas de retirer un favori on le fait même si le chargement n'est pas fini pour éviter de ne pas
+            //pouvoir retirer un favori si le site bug
+            if (estFavori){
+                FavorisManager.removeFavori(this, novelOuvert);
+                mettreAJourBoutonFavori(false);
+            }
+            else if (!chargementFini){
                 Toast.makeText(this, R.string.attendre_fin_chargement, Toast.LENGTH_SHORT).show();
                 return;
             }
-            boolean estFavori = FavorisManager.toggleFavori(this, novelOuvert);
-            mettreAJourBoutonFavori(estFavori);
+            else {
+                FavorisManager.addFavori(this, novelOuvert);
+                mettreAJourBoutonFavori(true);
+            }
         } else if (v.getId() == R.id.boutonOuvrir) {
             Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(novelOuvert.getLien()));
             startActivity(browserIntent);

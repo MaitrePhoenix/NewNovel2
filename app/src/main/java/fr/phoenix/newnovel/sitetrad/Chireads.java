@@ -1,4 +1,4 @@
-package fr.phoenix.newnovel.SiteTrad;
+package fr.phoenix.newnovel.sitetrad;
 
 import android.text.Html;
 import android.util.Log;
@@ -40,7 +40,7 @@ public class Chireads extends SiteTrad {
                 do {
                     try {
                         String urlPage = String.format(baseUrl, numPage);
-                        listNovel = recupChapitrePourPage(urlPage);
+                        listNovel = recupNovelPourPage(urlPage);
                         numPage++;
 
                         // 3. Retourner sur le thread principal pour mettre à jour l'UI
@@ -59,7 +59,7 @@ public class Chireads extends SiteTrad {
         }).start();
     }
 
-    private List<Novel> recupChapitrePourPage(String url) throws IOException {
+    private List<Novel> recupNovelPourPage(String url) throws IOException {
         List<Novel> listNovel = new ArrayList<>();
 
         Document doc = Jsoup.connect(url)
@@ -125,9 +125,10 @@ public class Chireads extends SiteTrad {
                 }
 
                 novel.setChapitres(listeChapitres);
-                activity.novelRecupere();
+                activity.chapitreAjoutes(listeChapitres, true);
             } catch (Exception e) {
                 Log.e(TAG, "Erreur lors de la récupération du novel", e);
+                activity.erreurRecuperationNovel();
             }
         }).start();
     }

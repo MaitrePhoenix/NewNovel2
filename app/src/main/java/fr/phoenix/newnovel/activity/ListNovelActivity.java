@@ -3,7 +3,6 @@ package fr.phoenix.newnovel.activity;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.SearchView;
 import android.widget.TextView;
@@ -46,7 +45,6 @@ public class ListNovelActivity extends AppCompatActivity implements SearchView.O
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        NovelActivity.modeLectureHorsLigne = false;
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_list_novel);
@@ -84,6 +82,8 @@ public class ListNovelActivity extends AppCompatActivity implements SearchView.O
     @Override
     protected void onResume() {
         super.onResume();
+        NovelActivity.modeLectureHorsLigne = false;
+
         findViewById(R.id.recherche).clearFocus();
 
         if (rechargerListeNovels){

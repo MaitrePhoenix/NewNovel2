@@ -8,23 +8,15 @@
     android:orientation="vertical"
     tools:context=".activity.ChapitreActivity"
     android:id="@+id/activity_chapitre"
-    android:paddingHorizontal="3dp">
-
-    <TextView
-        android:id="@+id/titreChapitre"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="" />
+    android:paddingHorizontal="5dp">
 
     <ScrollView
         android:id="@+id/scroll"
         android:layout_width="fill_parent"
         android:layout_height="0dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/titreChapitre"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/chapitre_toolbar">
 
         <LinearLayout
             android:layout_width="fill_parent"
@@ -37,6 +29,14 @@
                 android:layout_height="wrap_content"
                 android:text="@string/chapitre_precdent"
                 android:textAllCaps="false" />
+
+            <TextView
+                android:id="@+id/titreChapitre"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="" />
 
             <TextView
                 android:id="@+id/texteChapitre"
@@ -56,4 +56,81 @@
                 android:textAllCaps="false" />
         </LinearLayout>
     </ScrollView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/top_chapitre_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:background="?attr/couleurToolbar"
+        android:visibility="gone"
+        android:paddingBottom="5dp">
+
+        <TextView
+            android:id="@+id/titreChapitreToolbar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/numeroChapitreToolbar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textSize="22sp"
+            android:text=""/>
+
+        <TextView
+            android:id="@+id/numeroChapitreToolbar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginEnd="10dp"
+            android:textSize="14sp"
+            android:textColor="#808080"
+            android:text=""/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/chapitre_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:background="?attr/couleurToolbar"
+        android:visibility="gone">
+
+        <ImageButton
+            android:id="@+id/boutonMemoToolBar"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:scaleType="centerInside"
+            android:src="@mipmap/notes_icone"
+            android:contentDescription="Bouton liste novel"
+            tools:ignore="HardcodedText" />
+
+        <ImageButton
+            android:id="@+id/boutonPrecedentToolBar"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            app:layout_constraintEnd_toStartOf="@id/boutonSuivantToolBar"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:src="@mipmap/chapitre_precedent_icone"
+            android:scaleType="centerInside"
+            android:contentDescription="Bouton chapitre précédent"
+            tools:ignore="HardcodedText" />
+
+        <ImageButton
+            android:id="@+id/boutonSuivantToolBar"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:src="@mipmap/chapitre_suivant_icone"
+            android:scaleType="centerInside"
+            android:contentDescription="Bouton chapitre suivant"
+            tools:ignore="HardcodedText" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

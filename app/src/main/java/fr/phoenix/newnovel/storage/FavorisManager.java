@@ -14,8 +14,6 @@ import androidx.room.Query;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 import fr.phoenix.newnovel.ListSiteTrad;
 import fr.phoenix.newnovel.objet.Novel;
@@ -23,9 +21,6 @@ import fr.phoenix.newnovel.objet.SiteTrad;
 
 public class FavorisManager {
     private static final String TAG = "FavorisManager";
-
-    // On utilise un Executor pour les tâches de fond (BDD)
-    private static final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     /**
      * Récupère la liste des favoris (Méthode synchrone pour usage simple)
@@ -41,6 +36,28 @@ public class FavorisManager {
 
     public static boolean estFavori(Context context, Novel novel) {
         return AppDatabase.getInstance(context).favorisDao().getFavoriByLien(novel.getLien()) != null;
+    }
+
+    /**
+     * Ajoute un novel aux favoris
+     * @param context contexte
+     * @param novel novel à ajouter aux favoris
+     */
+    public static void addFavori(Context context, Novel novel) {
+        AppDatabase.getInstance(context).favorisDao().insertFavori(new FavoriEntity(novel));
+    }
+
+    /**
+     * Supprime un novel des favoris
+     * @param context contexte
+     * @param novel novel à supprimer des favoris
+     */
+    public static void removeFavori(Context context, Novel novel) {
+        FavorisDao dao = AppDatabase.getInstance(context).favorisDao();
+        FavoriEntity existant = dao.getFavoriByLien(novel.getLien());
+        if (existant != null) {
+            dao.deleteFavori(existant);
+        }
     }
 
     /**
@@ -66,6 +83,7 @@ public class FavorisManager {
     public static class FavoriEntity {
         @PrimaryKey @NonNull
         public String lien;
+        public String lienFonctionnel;
         public String nom;
         public String imageLien;
         public String siteTradName; // Pour récupérer le bon SiteTrad (Chireads, etc.)
@@ -77,6 +95,7 @@ public class FavorisManager {
 
         public FavoriEntity(Novel novel) {
             this.lien = novel.getLien();
+            this.lienFonctionnel = novel.getLienFonctionnel();
             this.nom = novel.getNom();
             this.imageLien = novel.getImageLien();
             this.siteTradName = novel.getSiteTrad().getNom();
@@ -90,6 +109,7 @@ public class FavorisManager {
                 // On réinstancie dynamiquement la classe du site de traduction
                 SiteTrad site = ListSiteTrad.getSiteTrad(siteTradName);
                 Novel novel = new Novel(nom, lien, site, imageLien);
+                novel.setLienFonctionnel(lienFonctionnel);
                 novel.setSynopsis(synopsis);
                 novel.setClassification(classification);
                 novel.setStatutParution(statutParution);
