@@ -74,12 +74,10 @@ public class NovelHorsLigneAdapter extends RecyclerView.Adapter<NovelHorsLigneAd
             AlertDialog.Builder builder = new AlertDialog.Builder(v.getContext());
             builder.setMessage(v.getContext().getString(R.string.text_supprimer_telechargement, currentNovel.getNom()))
                     .setTitle(R.string.supprimer)
-                    .setPositiveButton(R.string.valider, new DialogInterface.OnClickListener() {
-                        public void onClick(DialogInterface dialog, int id) {
-                            DownloadManager.deleteNovelDownloads(v.getContext(), currentNovel);
-                            novelList.remove(currentNovel);
-                            notifyDataSetChanged();
-                        }
+                    .setPositiveButton(R.string.valider, (dialog, id) -> {
+                        DownloadManager.deleteNovelDownloads(v.getContext(), currentNovel);
+                        novelList.remove(currentNovel);
+                        notifyDataSetChanged();
                     })
                     .setNegativeButton(R.string.annuler, new DialogInterface.OnClickListener() {
                         @Override

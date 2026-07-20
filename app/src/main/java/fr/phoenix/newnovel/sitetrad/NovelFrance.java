@@ -22,7 +22,6 @@ import fr.phoenix.newnovel.objet.SiteTrad;
 public class NovelFrance extends SiteTrad {
     private static final String TAG = "NovelFrance";
     private static final String BASE_URL = "https://novelfrance.fr";
-    private static final String API_CHAPTERS_URL = BASE_URL + "/api/chapters/%s?skip=%d&take=50&order=asc";
 
     public NovelFrance() {
         super("NovelFrance", BASE_URL);

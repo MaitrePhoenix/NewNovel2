@@ -60,23 +60,6 @@ public class FavorisManager {
         }
     }
 
-    /**
-     * Alterne l'état favori.
-     * Note: Dans une vraie appli, il vaudrait mieux passer un callback pour l'UI.
-     */
-    public static boolean toggleFavori(Context context, Novel novel) {
-        FavorisDao dao = AppDatabase.getInstance(context).favorisDao();
-        FavoriEntity existant = dao.getFavoriByLien(novel.getLien());
-
-        if (existant != null) {
-            dao.deleteFavori(existant);
-            return false;
-        } else {
-            dao.insertFavori(new FavoriEntity(novel));
-            return true;
-        }
-    }
-
     // --- ENTITÉ (Conversion Novel <-> BDD) ---
 
     @Entity(tableName = "favoris")

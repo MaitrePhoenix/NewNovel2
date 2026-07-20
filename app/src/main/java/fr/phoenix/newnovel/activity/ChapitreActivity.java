@@ -1,6 +1,7 @@
 package fr.phoenix.newnovel.activity;
 
 import android.content.Intent;
+import android.graphics.RectF;
 import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -168,8 +169,8 @@ public class ChapitreActivity extends AppCompatActivity implements IRecupereChap
             Matcher matcher = pattern.matcher(texteBrutPourIndex);
 
             while (matcher.find()) {
-                int index = matcher.start();
-                int finIndex = matcher.end();
+                int startIndex = matcher.start();
+                int endIndex = matcher.end();
 
                 ClickableSpan clickableSpan = new ClickableSpan() {
                     @Override
@@ -181,10 +182,7 @@ public class ChapitreActivity extends AppCompatActivity implements IRecupereChap
                             int[] location = new int[2];
                             tv.getLocationOnScreen(location);
 
-                            int clicX = location[0] + CustomMoveMethod.dernierX;
-                            int clicY = location[1] + CustomMoveMethod.dernierY;
-
-                            afficherPopupMemo(widget, memo.getDescription(), clicX, clicY);
+                            afficherPopupMemo(tv, memo.getDescription(), startIndex, endIndex);
                         }
                     }
 
@@ -193,13 +191,13 @@ public class ChapitreActivity extends AppCompatActivity implements IRecupereChap
                     }
                 };
 
-                spannableText.setSpan(clickableSpan, index, finIndex, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                spannableText.setSpan(clickableSpan, startIndex, endIndex, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
         }
 
         // Réassigner le texte enrichi de ses nouveaux spans mis à jour
         texteView.setText(spannableText);
-        texteView.setMovementMethod(CustomMoveMethod.getInstance());
+        texteView.setMovementMethod(android.text.method.LinkMovementMethod.getInstance());
     }
 
     @Override
@@ -256,8 +254,8 @@ public class ChapitreActivity extends AppCompatActivity implements IRecupereChap
         super.onPause();
     }
 
-    private void afficherPopupMemo(View parentView, String description, int x, int y) {
-        View popupView = LayoutInflater.from(this).inflate(R.layout.popup_memo, (ViewGroup) parentView.getRootView(), false);
+    private void afficherPopupMemo(TextView textView, String description, int start, int end) {
+        View popupView = LayoutInflater.from(this).inflate(R.layout.popup_memo, (ViewGroup) textView.getRootView(), false);
 
         TextView tvDesc = popupView.findViewById(R.id.popupDescription);
         tvDesc.setText(description != null && !description.trim().isEmpty() ? description : "Aucune description.");
@@ -271,18 +269,32 @@ public class ChapitreActivity extends AppCompatActivity implements IRecupereChap
         );
         popupWindow.setElevation(10f);
 
-        popupView.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+        int displayWidth = getResources().getDisplayMetrics().widthPixels;
+        int maxWidth = (int) (displayWidth * 0.85);
+
+        int widthSpec = View.MeasureSpec.makeMeasureSpec(maxWidth, View.MeasureSpec.AT_MOST);
+        int heightSpec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        popupView.measure(widthSpec, heightSpec);
+
         int popupHauteur = popupView.getMeasuredHeight();
         int popupLargeur = popupView.getMeasuredWidth();
 
-        int posX = x - (popupLargeur / 2);
+        int[] textViewCoords = new int[2];
+        textView.getLocationOnScreen(textViewCoords);
 
-        int hauteurLigneTexte = tvDesc.getLineHeight();
-        int margeSecurite = 20;
+        int line = textView.getLayout().getLineForOffset(start);
+        float xOffset = textView.getLayout().getPrimaryHorizontal(start);
+        float wordWidth = textView.getLayout().getPrimaryHorizontal(end) - xOffset;
+        int lineTop = textView.getLayout().getLineTop(line);
 
-        int posY = y - popupHauteur - hauteurLigneTexte - margeSecurite;
+        RectF lineBounds = new RectF();
+        lineBounds.top = textView.getLayout().getLineTop(line);
 
-        popupWindow.showAtLocation(parentView, Gravity.NO_GRAVITY, posX, posY);
+        int posX = textViewCoords[0] + textView.getPaddingLeft() + (int) xOffset - (popupLargeur / 2) + ((int) wordWidth / 2);
+
+        int posY = textViewCoords[1] + textView.getPaddingTop() + lineTop - popupHauteur - 8;
+
+        popupWindow.showAtLocation(textView, Gravity.NO_GRAVITY, posX, posY);
     }
 
     @Override
@@ -293,31 +305,6 @@ public class ChapitreActivity extends AppCompatActivity implements IRecupereChap
         // avec les modifications potentiellement faites dans MemoActivity
         if (chapitreOuvert != null && chapitreOuvert.getTexteChapitre() != null) {
             setupTexteEtMemo();
-        }
-    }
-
-
-    //sers à récupérer la position du dernier clic sur le texte pour afficher le popup au bon endroit
-    private static class CustomMoveMethod extends android.text.method.LinkMovementMethod {
-        public static int dernierX;
-        public static int dernierY;
-        private static CustomMoveMethod instance;
-
-        public static CustomMoveMethod getInstance() {
-            if (instance == null) {
-                instance = new CustomMoveMethod();
-            }
-            return instance;
-        }
-
-        @Override
-        public boolean onTouchEvent(TextView widget, android.text.Spannable buffer, android.view.MotionEvent event) {
-            // Dès que le doigt touche l'écran, on enregistre sa position locale dans le widget
-            if (event.getAction() == android.view.MotionEvent.ACTION_DOWN) {
-                dernierX = (int) event.getX();
-                dernierY = (int) event.getY();
-            }
-            return super.onTouchEvent(widget, buffer, event);
         }
     }
 }

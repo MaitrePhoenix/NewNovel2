@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name" translatable="false">NewNovel</string>
-    <string name="title_activity_main">Liste des novels</string>
     <string name="chargement_sites">Chargement des sites (%d / %d)</string>
     <string name="nombre_de_novels">"Nombre de novels : %d"</string>
     <string name="aucun_chapitre_erreur">\n\nAucun chapitre n\'a été trouvé, vérifiez sur le site si c\'est normal, si ce n\'est pas le cas et que le problème persiste, merci de l\'indiquer sur le discord</string>
@@ -9,7 +8,6 @@
     <string name="bouton_marquer_lu">bouton marquer lu</string>
     <string name="bouton_download">bouton download</string>
     <string name="bouton_favori">bouton favori</string>
-    <string name="bouton_ouvrir">bouton ouvrir</string>
     <string name="team">Team de traduction : %s</string>
     <string name="classification">"Classification : %s"</string>
     <string name="statut_parution">Statut de parution : %s</string>
@@ -50,5 +48,5 @@
     <string name="memo_nom">Nom</string>
     <string name="memo_description">Description</string>
     <string name="rechercher">Rechercher...</string>
-    <string name="aucune_description">Aucune description</string>
+    <string name="bouton_ouvrir_description">Ouvre la page du novel dans un navigateur</string>
 </resources>

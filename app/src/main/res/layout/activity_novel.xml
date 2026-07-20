@@ -131,6 +131,7 @@
         android:id="@+id/boutonOuvrir"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:contentDescription="@string/bouton_ouvrir_description"
         android:src="@mipmap/ouvrir_icone"
         android:scaleType="centerInside"
         android:background="?attr/selectableItemBackgroundBorderless"

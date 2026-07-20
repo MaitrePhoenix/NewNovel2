@@ -258,7 +258,6 @@ public class NovelActivity extends AppCompatActivity implements View.OnClickList
             }
             else if (!chargementFini){
                 Toast.makeText(this, R.string.attendre_fin_chargement, Toast.LENGTH_SHORT).show();
-                return;
             }
             else {
                 FavorisManager.addFavori(this, novelOuvert);

@@ -38,9 +38,7 @@ public interface ISiteTradGetter {
      * @param chapitre chapitre à récupérer
      */
     default void recupererChapitre(IRecupereChapitre retour, Chapitre chapitre){
-        new Thread(() -> {
-            recupererChapitreInThread(retour, chapitre);
-        }).start();
+        new Thread(() -> recupererChapitreInThread(retour, chapitre)).start();
     }
 
     /**
