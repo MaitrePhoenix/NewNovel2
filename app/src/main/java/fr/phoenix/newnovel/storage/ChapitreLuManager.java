@@ -54,6 +54,7 @@ public class ChapitreLuManager {
         List<String> intervalles = historique.getOrDefault(chapitre.getNovel().getLien(), new ArrayList<>());
 
         // 1. On décompresse tout en un Set pour ajouter le nouveau numéro et trier
+        assert intervalles != null;
         TreeSet<Integer> tousLesNums = decompresser(intervalles);
         tousLesNums.add(chapitre.getNumero());
 
