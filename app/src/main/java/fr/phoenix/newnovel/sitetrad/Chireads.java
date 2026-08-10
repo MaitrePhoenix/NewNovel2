@@ -69,13 +69,11 @@ public class Chireads extends SiteTrad {
         Elements items = doc.select(".news-list ul li");
 
         for (Element item : items) {
-            String nom = item.select(".news-list-tit h2 a").text();
-            String lien = item.select(".news-list-img a").attr("abs:href");
-            String image = item.select(".news-list-img img").attr("abs:src");
+            String nom = item.select(".news-list-tit h5 a").text();
+            String lien = item.select(".news-list-img a").attr("abs:href"); // Récupère le lien complet
+            String image = item.select(".news-list-img img").attr("abs:src"); // Récupère le lien image complet
 
-            if (!nom.isEmpty() && !lien.isEmpty()) {
-                listNovel.add(new Novel(nom, lien, this, image));
-            }
+            listNovel.add(new Novel(nom, lien, this, image));
         }
 
         return listNovel;
@@ -89,35 +87,26 @@ public class Chireads extends SiteTrad {
                         .userAgent("Mozilla/5.0")
                         .get();
 
-                // 1. Récupération du statut de parution
-                // Le statut est maintenant dans une liste de définitions <dl class="refresh-detail-meta">
-                Elements metaElements = doc.select("dl.refresh-detail-meta div");
-                for (Element div : metaElements) {
-                    Element dt = div.selectFirst("dt");
-                    Element dd = div.selectFirst("dd");
-                    if (dt != null && dd != null && dt.text().trim().equalsIgnoreCase("Statut de Parution")) {
-                        novel.setStatutParution(dd.text().trim());
-                        break;
+                String statutParution = "";
+                Element infoElement = doc.select("div.inform-inform-data h6").first();
+                if (infoElement != null) {
+                    String fullText = infoElement.text();
+                    if (fullText.contains("Statut de Parution :")) {
+                        statutParution = fullText.split("Statut de Parution :")[1].trim();
+                        novel.setStatutParution(statutParution);
                     }
                 }
 
-                // 2. Récupération du synopsis
-                // Le synopsis est dans une div avec la classe 'refresh-detail-summary-content'
-                Element elementSynopsis = doc.selectFirst("div.refresh-detail-summary-content");
+                Element elementSynopsis = doc.select("div.inform-txt-show span").first();
                 if (elementSynopsis != null) {
                     String synopsis = elementSynopsis.html();
-                    // Remplacement des <br> et suppression des <p> pour conserver les sauts de ligne
-                    synopsis = synopsis.replace("<br>", "\n")
-                            .replace("<br />", "\n")
-                            .replaceAll("(?i)<p[^>]*>", "")
-                            .replaceAll("(?i)</p>", "\n")
-                            .trim();
+                    synopsis = synopsis.replace("<br>", "\n").trim();
                     novel.setSynopsis(synopsis);
                 }
 
                 // 3. Récupération des Chapitres (Nom et Lien)
-                // Les chapitres sont dans des balises <ul> avec la classe 'refresh-detail-chapter-list'
-                Elements chapitresElements = doc.select("ul.refresh-detail-chapter-list li a");
+                // Les chapitres sont dans une div 'chapitreOuvert-table' à l'intérieur de balises <a>
+                Elements chapitresElements = doc.select("div.chapitre-table a.font-color-black");
                 List<Chapitre> listeChapitres = new ArrayList<>();
 
                 int index = 1;
@@ -130,7 +119,7 @@ public class Chireads extends SiteTrad {
 
                     String lienChapitre = chap.attr("abs:href");
 
-                    // Ajout à la liste
+                    // Ajout à ta liste (en vérifiant que ce n'est pas un doublon si nécessaire)
                     listeChapitres.add(new Chapitre(nomChapitre, lienChapitre, index, novel));
                     index++;
                 }

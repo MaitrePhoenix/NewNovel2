@@ -22,6 +22,7 @@ import fr.phoenix.newnovel.adapter.SiteTradOptionAdapter;
 import fr.phoenix.newnovel.storage.SettingsManager;
 
 public class SettingsActivity extends AppCompatActivity implements View.OnClickListener, TextWatcher {
+    private SiteTradOptionAdapter siteTradOptionAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +38,7 @@ public class SettingsActivity extends AppCompatActivity implements View.OnClickL
 
         RecyclerView recyclerView = findViewById(R.id.listSiteTradExclu);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        SiteTradOptionAdapter siteTradOptionAdapter = new SiteTradOptionAdapter(ListSiteTrad.listSiteTrad);
+        siteTradOptionAdapter = new SiteTradOptionAdapter(ListSiteTrad.listSiteTrad);
         recyclerView.setAdapter(siteTradOptionAdapter);
 
         EditText textSizeLecture = findViewById(R.id.inputSizeTexteLecture);

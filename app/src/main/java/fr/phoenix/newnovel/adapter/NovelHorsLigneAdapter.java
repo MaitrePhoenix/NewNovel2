@@ -1,6 +1,7 @@
 package fr.phoenix.newnovel.adapter;
 
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -78,8 +79,11 @@ public class NovelHorsLigneAdapter extends RecyclerView.Adapter<NovelHorsLigneAd
                         novelList.remove(currentNovel);
                         notifyDataSetChanged();
                     })
-                    .setNegativeButton(R.string.annuler, (dialogInterface, i) -> {
+                    .setNegativeButton(R.string.annuler, new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialogInterface, int i) {
 
+                        }
                     });
             AlertDialog dialog = builder.create();
             dialog.show();
