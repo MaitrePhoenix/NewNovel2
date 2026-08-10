@@ -28,6 +28,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/chapitre_precdent"
+                app:backgroundTint="?attr/colorButtonNormal"
+                android:textColor="?android:attr/textColorPrimary"
                 android:textAllCaps="false" />
 
             <TextView
@@ -53,6 +55,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/chapitre_suivant"
+                app:backgroundTint="?attr/colorButtonNormal"
+                android:textColor="?android:attr/textColorPrimary"
                 android:textAllCaps="false" />
         </LinearLayout>
     </ScrollView>
